@@ -11,8 +11,8 @@ z.ai exposes an **Anthropic-Messages-compatible** endpoint at `https://api.z.ai/
 ```
 ANTHROPIC_BASE_URL         = https://api.z.ai/api/anthropic
 ANTHROPIC_AUTH_TOKEN       = <z.ai key>
-ANTHROPIC_MODEL            = glm-5.3
-ANTHROPIC_SMALL_FAST_MODEL = glm-5.3
+ANTHROPIC_MODEL            = glm-5.4
+ANTHROPIC_SMALL_FAST_MODEL = glm-5.4
 ANTHROPIC_API_KEY          = ""   (cleared so the token wins)
 ```
 

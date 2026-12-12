@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { EventEmitter } from "node:events";
 
 const ZAI_ANTHROPIC_BASE_URL = "https://api.z.ai/api/anthropic";
-const DEFAULT_MODEL = "glm-5.3";
+const DEFAULT_MODEL = "glm-5.4";
 
 vi.mock("node:child_process", async (importOriginal) => {
   const actual = await importOriginal();
@@ -123,7 +123,7 @@ describe("runClaude", () => {
     expect(res.events.map((e) => e.type)).toEqual(["a", "result"]);
   });
 
-  it("uses the default model glm-5.3 when none given", async () => {
+  it("uses the default model glm-5.4 when none given", async () => {
     emittedLines = [
       JSON.stringify({ type: "result", result: "ok", session_id: "s", total_cost_usd: 0 }),
     ];
@@ -140,14 +140,14 @@ describe("pickResumable", () => {
     status: "finished",
     sessionId: "s-recent",
     cwd: "/repo",
-    model: "glm-5.3",
+    model: "glm-5.4",
     finishedAt: now - 60_000,
   };
 
   it("continues the newest finished rescue session from the same repo and model", async () => {
     const { pickResumable } = await import("../plugins/glm/scripts/glm-broker.mjs");
     const jobs = [recent, { ...recent, sessionId: "s-older", finishedAt: now - 120_000 }];
-    expect(pickResumable(jobs, { cwd: "/repo", model: "glm-5.3", now })).toBe("s-recent");
+    expect(pickResumable(jobs, { cwd: "/repo", model: "glm-5.4", now })).toBe("s-recent");
   });
 
   it("skips sessions from another repo or model, too old, unfinished, or without a cwd", async () => {
@@ -159,7 +159,7 @@ describe("pickResumable", () => {
       { ...recent, status: "cancelled" },
       { ...recent, cwd: undefined },
     ];
-    expect(pickResumable(jobs, { cwd: "/repo", model: "glm-5.3", now })).toBeNull();
+    expect(pickResumable(jobs, { cwd: "/repo", model: "glm-5.4", now })).toBeNull();
   });
 
   it("recognises the result event claude returns for an expired session", async () => {

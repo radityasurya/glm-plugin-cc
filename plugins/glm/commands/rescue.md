@@ -15,7 +15,7 @@ Parse the flags from `$ARGUMENTS`:
 - `--background` → run as a Claude background task
 - `--resume` → continue the latest GLM rescue session for this repo and model (broker also auto-continues if neither `--resume` nor `--fresh` is given)
 - `--fresh` → start a new session, do not continue
-- `--model <m>` → override the model (default glm-5.3)
+- `--model <m>` → override the model (default glm-5.4)
 - Everything else is the task description.
 
 Default mode: if neither `--wait` nor `--background` is given, prefer `--background` for non-trivial tasks (investigations, refactors, anything multi-file) and `--wait` for tiny lookups. When unsure, choose background.
