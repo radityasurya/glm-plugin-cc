@@ -2,7 +2,7 @@
 // glm-broker.mjs — bridges Claude Code to GLM-5.4 via headless `claude -p` pointed at z.ai.
 import { spawn, spawnSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
-import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync, realpathSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 
@@ -535,7 +535,19 @@ async function cmdEnv() {
 // ---------- entry ----------
 
 import { pathToFileURL } from "node:url";
-const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
+// Node resolves symlinks in import.meta.url but keeps process.argv[1] as typed. Compared
+// as typed, a plugin directory reached through a symlink (a Claude profile's `plugins`
+// directory) never matched, and every subcommand exited 0 without doing anything.
+const isMain = (() => {
+  const entry = process.argv[1];
+  if (!entry) return false;
+  try {
+    return import.meta.url === pathToFileURL(realpathSync(entry)).href;
+  } catch {
+    // No real path to compare: use the path as typed.
+    return import.meta.url === pathToFileURL(entry).href;
+  }
+})();
 
 if (isMain) {
   const sub = process.argv[2];

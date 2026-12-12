@@ -30,9 +30,10 @@ Tests live in `tests/`:
 | `config.test.mjs` | auth resolution, env building, settings roundtrip |
 | `state.test.mjs` | job create/get/update/list, stream append (tmp `PLUGIN_DIR`) |
 | `broker-endpoint.test.mjs` | `runClaude` with mocked `spawn` emitting fake stream-json |
+| `broker-symlink.test.mjs` | the broker CLI started through a symlinked directory (real `node` child process, temp `HOME`) |
 | `commands.test.mjs` | every command `.md` has frontmatter + broker reference |
 
-All external surfaces (`spawn`, `spawnSync`, `node:fs`, `node:child_process`) are stubbed. No network. No real `claude` invocation.
+All external surfaces (`spawn`, `spawnSync`, `node:fs`, `node:child_process`) are stubbed, except the real `node` child process in `broker-symlink.test.mjs`. No network. No real `claude` invocation.
 
 ## Live end-to-end checks
 
