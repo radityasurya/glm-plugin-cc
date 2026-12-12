@@ -2,7 +2,7 @@
 
 ## Goal
 
-Delegate work from Claude Code (primary session on Anthropic) to GLM-5.3 (z.ai), without writing a custom agent runtime.
+Delegate work from Claude Code (primary session on Anthropic) to GLM-5.4 (z.ai), without writing a custom agent runtime.
 
 ## The key trick
 
