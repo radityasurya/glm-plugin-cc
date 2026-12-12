@@ -1,10 +1,10 @@
 # glm-plugin-cc
 
-> Use [GLM-5.3](https://z.ai/model-api) (z.ai) from inside [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) for code reviews or to delegate tasks.
+> Use [GLM-5.4](https://z.ai/model-api) (z.ai) from inside [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) for code reviews or to delegate tasks.
 
-This plugin is for Claude Code users who want an easy way to start using GLM-5.3 from the workflow they already have — without leaving Claude Code, and without pointing their primary Claude session away from Anthropic.
+This plugin is for Claude Code users who want an easy way to start using GLM-5.4 from the workflow they already have — without leaving Claude Code, and without pointing their primary Claude session away from Anthropic.
 
-`glm-plugin-cc` is **directly inspired by** [`openai/codex-plugin-cc`](https://github.com/openai/codex-plugin-cc), which lets Claude Code delegate to OpenAI Codex. This plugin does the same thing, but delegates to GLM-5.3 via z.ai's Anthropic-compatible endpoint. The command surface (`review`, `adversarial-review`, `rescue`, `transfer`, `status`, `result`, `cancel`, `setup`), the review-gate hook, and the plugin layout all mirror the original. See [Credit & inspiration](#credit--inspiration).
+`glm-plugin-cc` is **directly inspired by** [`openai/codex-plugin-cc`](https://github.com/openai/codex-plugin-cc), which lets Claude Code delegate to OpenAI Codex. This plugin does the same thing, but delegates to GLM-5.4 via z.ai's Anthropic-compatible endpoint. The command surface (`review`, `adversarial-review`, `rescue`, `transfer`, `status`, `result`, `cancel`, `setup`), the review-gate hook, and the plugin layout all mirror the original. See [Credit & inspiration](#credit--inspiration).
 
 ## What you get
 

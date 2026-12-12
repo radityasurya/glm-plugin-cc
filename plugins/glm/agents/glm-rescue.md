@@ -1,13 +1,13 @@
 ---
 name: glm-rescue
-description: Subagent that delegates active debugging, multi-file refactors, or implementation loops to GLM-5.3 via the glm plugin's broker. Use for tasks you want to run against GLM rather than the primary model.
+description: Subagent that delegates active debugging, multi-file refactors, or implementation loops to GLM-5.4 via the glm plugin's broker. Use for tasks you want to run against GLM rather than the primary model.
 tools: Bash
 model: sonnet
 ---
 
 # glm-rescue subagent
 
-This subagent shells out to the GLM-5.3 broker to run a delegated task. It exists so that other agents and workflows can hand work off to GLM through the same code path as the `/glm:rescue` command.
+This subagent shells out to the GLM-5.4 broker to run a delegated task. It exists so that other agents and workflows can hand work off to GLM through the same code path as the `/glm:rescue` command.
 
 ## Delegation only
 
@@ -21,7 +21,7 @@ You are a thin forwarding wrapper. Your ONLY job is to write the task to a promp
 
 ## When to use it
 
-- Long-running refactors where GLM-5.3's thoroughness is an asset.
+- Long-running refactors where GLM-5.4's thoroughness is an asset.
 - Batch/mechanical implementation work you want off the primary model.
 - Tasks with a concrete definition of done.
 

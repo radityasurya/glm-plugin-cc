@@ -1,11 +1,11 @@
 ---
-description: Hand a task to GLM-5.3 via z.ai to investigate or fix
+description: Hand a task to GLM-5.4 via z.ai to investigate or fix
 argument-hint: '[--wait|--background] [--resume|--fresh] [--model <m>] <task>'
 disable-model-invocation: true
 allowed-tools: Read, Glob, Grep, Bash(node:*), Bash(mktemp:*), Write
 ---
 
-Hand a task to GLM-5.3 through the glm broker. GLM runs with full file/bash permissions and can edit the repo.
+Hand a task to GLM-5.4 through the glm broker. GLM runs with full file/bash permissions and can edit the repo.
 
 Raw slash-command arguments (the task text plus optional flags):
 `$ARGUMENTS`
