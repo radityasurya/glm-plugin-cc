@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Default model is `glm-5.4`, the newest model on the z.ai coding endpoint. Every command, prompt, and doc that named `glm-5.3` now names `glm-5.4`.
+
 ### Fixed
 - A GLM job no longer takes over the caller's herdr Pane. The headless `claude` inherited `HERDR_ENV`, `HERDR_PANE_ID` and `HERDR_SOCKET_PATH`, so herdr's SessionStart hook reported the job's session as the Pane's Claude session, and tools that read a Pane's transcript (tautan's Chat view) showed the GLM job instead of the conversation in that Pane. `buildZaiEnv` drops those three variables.
 - The Stop-hook review gate no longer reviews its own review. Each review runs a headless `claude`, which loaded the user's hooks too, so its Stop hook started another review: the chains ran up to 18 deep and held a turn for 40 s or more. Every `claude` the plugin starts now carries `GLM_REVIEW_GATE_ACTIVE=1`, and the gate exits at once when it sees it. Rescue jobs no longer run the gate on themselves either.
